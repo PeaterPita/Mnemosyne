@@ -1,30 +1,8 @@
 ---
 import Icon from "./Icon.astro";
-
-const pages = [
-    { href: "/", label: "Home" },
-    { href: "/projects", label: "Projects" },
-    { href: "/writing", label: "Writing" },
-];
 ---
 
 <header class="header">
-    <button class="btn menu" aria-label="Menu">
-        <span class="icon-menu">
-            <Icon name="menu-line" size={22} />{" "}
-        </span>
-
-        <span class="icon-close">
-            <Icon name="close-line" size={22} />{" "}
-        </span>
-    </button>
-
-    <nav class="nav">
-        {pages.map((link) => (
-            <a href={link.href}> {link.label} </a>
-        ))}
-    </nav>
-
     <button class="btn theme" aria-label="Theme">
         <span class="icon-sun">
             <Icon name="sun-line" size={22} />{" "}
@@ -42,6 +20,8 @@ const pages = [
         display: flex;
         align-items: center;
         gap: 1rem;
+        margin-left: auto;
+        margin-right: 0;
         padding: 1rem;
         z-index: 100;
     }
@@ -64,17 +44,6 @@ const pages = [
         background: color-mix(in srgb, var(--fg) 5%, transparent);
     }
 
-    .icon-close {
-        display: none;
-    }
-
-    .header[data-open] .icon-menu {
-        display: none;
-    }
-    .header[data-open] .icon-close {
-        display: grid;
-    }
-
     :global([data-theme="dark"]) .icon-sun {
         display: none;
     }
@@ -82,67 +51,9 @@ const pages = [
     :global([data-theme="light"]) .icon-moon {
         display: none;
     }
-
-    .nav {
-        flex: 1;
-        display: flex;
-        justify-content: space-evenly;
-    }
-
-    .nav a {
-        color: var(--muted);
-        text-decoration: none;
-    }
-
-    .nav a:hover {
-        color: var(--fg);
-    }
-
-    .nav {
-        opacity: 0;
-        visibility: hidden;
-        transform: translateX(-1.5rem);
-        transition: all 0.5s;
-    }
-
-    .header[data-open] .nav {
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-    }
-
-    @media (max-width: 1024px) {
-        .header {
-            justify-content: space-between;
-        }
-
-        .nav {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 0.5rem;
-            background: var(--bg);
-            border-bottom: 1px solid var(--muted);
-            transform: translateY(-0.5rem);
-            padding: 0 0 1.5rem 0.5rem;
-        }
-
-        .nav a {
-            font-size: 1.25rem;
-        }
-    }
 </style>
 
 <script>
-    function setOpen(open) {
-        const header = document.querySelector(".header");
-
-        header.toggleAttribute("data-open", open);
-    }
-
     function toggleTheme() {
         const curTheme = document.documentElement.dataset.theme;
         const newTheme = curTheme === "dark" ? "light" : "dark";
@@ -158,11 +69,8 @@ const pages = [
 
     document.addEventListener("click", (evt) => {
         const target = evt.target;
-        const header = document.querySelector(".header");
 
-        if (target.closest(".menu")) {
-            setOpen(!header.hasAttribute("data-open"));
-        } else if (target.closest(".theme")) {
+        if (target && target.closest(".theme")) {
             toggleTheme();
         }
     });
